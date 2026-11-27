@@ -1,3 +1,9 @@
+# FeedbackGeoFM 5.0.73 – Dynamische Markenermittlung
+
+- Bei leerem `schemaBrandName` wird zuerst `item.manufacturer.name`, danach `externalName` und `legalName` verwendet.
+- Ein expliziter Marken-Override bleibt vorrangig. Hersteller, Verkäufer und übrige Schema-Logik bleiben unverändert.
+- Four & More: Override leer lassen; Mephisto: bestehenden Override beibehalten.
+
 # FeedbackGeoFM 5.0.72 – Marke und Hersteller getrennt
 
 - Basis: 5.0.70 (nicht 5.0.71).

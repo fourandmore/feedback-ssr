@@ -159,8 +159,8 @@ if (!is_array($withoutReviewsOrVideo)
 // roles. The configured manufacturer is authoritative per plugin set.
 $fourMoreItemData = $itemData;
 $fourMoreItemData['item']['manufacturer'] = [
-    'externalName' => 'Eclipse',
-    'legalName' => '',
+    'externalName' => 'Four & More GmbH',
+    'legalName' => 'Four & More GmbH',
     'name' => 'Eclipse',
     'responsibleName' => 'Four & More GmbH'
 ];
@@ -229,6 +229,13 @@ $automaticManufacturerSchema = $builder->build(
 if (!is_array($automaticManufacturerSchema)
     || $automaticManufacturerSchema['manufacturer']['name'] !== 'Billiard-Royal') {
     fwrite(STDERR, 'Automatic manufacturer fallback must ignore responsibleName.' . PHP_EOL);
+    exit(1);
+}
+
+// Test the existing explicit override against conflicting automatic data.
+$overrideSchema = $builder->build($fourMoreItemData, 'https://www.example.test/product', [], [], 'Four & More GmbH', array_merge($schemaOptions, ['schemaBrandName' => 'Mephisto', 'schemaManufacturerName' => 'Four & More GmbH']));
+if ($overrideSchema['brand']['name'] !== 'Mephisto') {
+    fwrite(STDERR, 'Explicit brand override precedence failed.' . PHP_EOL);
     exit(1);
 }
 
@@ -488,6 +495,25 @@ $productGroupVariantB['feedbackVariantAttributes'] = [
     ['name' => 'Größe', 'value' => '900 W'],
     ['name' => 'Tuchfarbe', 'value' => 'Sand']
 ];
+
+// Mixed-brand ProductGroup and children use the internal manufacturer name.
+$eclipseParent = $parentItemData;
+$eclipseA = $productGroupVariantA;
+$eclipseB = $productGroupVariantB;
+$eclipseParent['item']['manufacturer'] = $fourMoreItemData['item']['manufacturer'];
+$eclipseA['item']['manufacturer'] = $fourMoreItemData['item']['manufacturer'];
+$eclipseB['item']['manufacturer'] = $fourMoreItemData['item']['manufacturer'];
+$eclipseGroup = $builder->build($eclipseParent, 'https://www.example.test/product_51000_7875', [], [], 'Four & More GmbH', array_merge($schemaOptions, ['schemaBrandName' => '', 'schemaManufacturerName' => 'Four & More GmbH', 'schemaVariesBy' => 'size,color', 'schemaVideoObject' => false, 'schemaVariantDocuments' => [$eclipseParent, $eclipseA, $eclipseB]]));
+if ($eclipseGroup['@type'] !== 'ProductGroup' || $eclipseGroup['brand']['name'] !== 'Eclipse' || count($eclipseGroup['hasVariant']) !== 2) {
+    fwrite(STDERR, 'Dynamic ProductGroup brand failed.' . PHP_EOL);
+    exit(1);
+}
+foreach ($eclipseGroup['hasVariant'] as $variant) {
+    if ($variant['brand']['name'] !== 'Eclipse' || $variant['manufacturer']['name'] !== 'Four & More GmbH') {
+        fwrite(STDERR, 'Dynamic variant brand failed.' . PHP_EOL);
+        exit(1);
+    }
+}
 
 $productGroup = $builder->build(
     $parentItemData,

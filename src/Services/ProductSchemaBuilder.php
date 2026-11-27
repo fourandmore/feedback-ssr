@@ -176,7 +176,7 @@ class ProductSchemaBuilder
         }
 
         // Shop-specific brand override is independent of the legal manufacturer.
-        // Empty preserves the existing automatic mapping for mixed-brand shops.
+        // Empty prefers the internal brand name for mixed-brand shops.
         $brand = $this->cleanText($this->option(
             $schemaOptions,
             'schemaBrandName',
@@ -184,9 +184,9 @@ class ProductSchemaBuilder
         ));
         if ($brand === '') {
             $brand = $this->firstText($data, [
+                'item.manufacturer.name',
                 'item.manufacturer.externalName',
-                'item.manufacturer.legalName',
-                'item.manufacturer.name'
+                'item.manufacturer.legalName'
             ]);
         }
         if ($brand !== '') {
