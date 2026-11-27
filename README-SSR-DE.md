@@ -1,3 +1,13 @@
+# FeedbackGeoFM 5.0.72 – Marke und Hersteller getrennt
+
+- Basis: 5.0.70 (nicht 5.0.71).
+- Neue Einstellung `schemaBrandName` je Plugin-Set unter Strukturierte Produktdaten. Ein nichtleerer Wert hat Vorrang vor dem bisherigen automatischen Marken-Mapping. Leer = bisheriges Verhalten, insbesondere für Shops mit mehreren Marken.
+- `schemaManufacturerName` bleibt eine unabhängige verbindliche Einstellung; `schemaSellerName` bleibt unverändert.
+- Mephisto: Marke `Mephisto`, Hersteller `Four & More GmbH`, Verkäufer `Four & More GmbH`. Nach dem Update explizit speichern, da alte Hersteller-Einstellungen erhalten bleiben können.
+- Für andere Shops die tatsächlichen Hersteller-/Markenwerte prüfen; keine automatische Umstellung anderer Mandanten. Keine Änderung der FAQ-, Bewertungs-, Versand-, URL- oder Variantenlogik.
+- Die Marken-Einstellung gilt für Product, ProductGroup und dessen hasVariant-Produkte. Keine Änderung der Plenty-Herstellerstammdaten nötig.
+- Die bisherigen Versionshinweise unten sind historisch; die dortigen Mephisto-Herstellerempfehlungen sind durch die obige Konfiguration ersetzt.
+
 # FeedbackGeoFM 5.0.70 – PlentyONE Deployment-Hotfix
 
 ## Version 5.0.70 – PlentyONE Deployment-Hotfix

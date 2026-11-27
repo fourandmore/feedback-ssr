@@ -141,6 +141,12 @@
                     "defaultValue": "Four & More GmbH",
                     "label": "Config.schemaSellerName"
                 },
+                "schemaBrandName": {
+                    "type": "text",
+                    "required": false,
+                    "defaultValue": "",
+                    "label": "Config.schemaBrandName"
+                },
                 "schemaManufacturerName": {
                     "type": "text",
                     "required": false,

@@ -13,7 +13,7 @@ $itemData = [
         'id' => 51000,
         'salableVariationCount' => 4,
         'manufacturer' => [
-            'externalName' => 'Mephisto',
+            'externalName' => 'Four & More GmbH',
             'responsibleName' => 'Four & More GmbH'
         ],
         'condition' => [
@@ -70,7 +70,8 @@ $reviews = [[
 ]];
 
 $schemaOptions = [
-    'schemaManufacturerName' => 'Mephisto',
+    'schemaBrandName' => 'Mephisto',
+    'schemaManufacturerName' => 'Four & More GmbH',
     'schemaShippingPolicy' => true,
     'schemaShippingCountries' => 'DE',
     'schemaHandlingTimeMin' => 0,
@@ -109,7 +110,7 @@ $assertions = [
     $schema['isVariantOf']['productGroupID'] === '51000',
     $schema['isVariantOf']['variesBy'][0] === 'https://schema.org/size',
     $schema['brand']['name'] === 'Mephisto',
-    $schema['manufacturer']['name'] === 'Mephisto',
+    $schema['manufacturer']['name'] === 'Four & More GmbH',
     $schema['category'] === 'Infrarotheizungen',
     $schema['offers']['price'] === '129.90',
     $schema['offers']['priceCurrency'] === 'EUR',
@@ -170,6 +171,7 @@ $fourMoreSchema = $builder->build(
     [],
     'Four & More GmbH',
     array_merge($schemaOptions, [
+        'schemaBrandName' => '',
         'schemaManufacturerName' => 'Four & More GmbH',
         'schemaVideoObject' => false
     ])
@@ -197,6 +199,7 @@ $billiardSchema = $builder->build(
     [],
     'Four & More GmbH',
     array_merge($schemaOptions, [
+        'schemaBrandName' => '',
         'schemaManufacturerName' => 'Billiard-Royal',
         'schemaVideoObject' => false
     ])
@@ -217,6 +220,7 @@ $automaticManufacturerSchema = $builder->build(
     [],
     'Four & More GmbH',
     array_merge($schemaOptions, [
+        'schemaBrandName' => '',
         'schemaManufacturerName' => '',
         'schemaVideoObject' => false
     ])
@@ -506,6 +510,12 @@ if (!is_array($productGroup)
     || $productGroup['@type'] !== 'ProductGroup'
     || empty($productGroup['name'])
     || $productGroup['name'] !== 'Mephisto Infrarotheizung 600 W'
+    || $productGroup['brand']['name'] !== 'Mephisto'
+    || $productGroup['manufacturer']['name'] !== 'Four & More GmbH'
+    || $productGroup['hasVariant'][0]['brand']['name'] !== 'Mephisto'
+    || $productGroup['hasVariant'][1]['brand']['name'] !== 'Mephisto'
+    || $productGroup['hasVariant'][0]['manufacturer']['name'] !== 'Four & More GmbH'
+    || $productGroup['hasVariant'][1]['manufacturer']['name'] !== 'Four & More GmbH'
     || $productGroup['productGroupID'] !== '51000'
     || isset($productGroup['offers'])
     || isset($productGroup['sku'])

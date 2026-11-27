@@ -69,6 +69,11 @@ class ProductOfferSchema
         $forceProductGroup = $this->shouldForceProductGroupFromContext($data);
 
         $schemaOptions = [
+            'schemaBrandName' => trim((string)$this->configValueAllowEmpty(
+                $config,
+                'schemaBrandName',
+                ''
+            )),
             'schemaManufacturerName' => trim((string)$this->configValueAllowEmpty(
                 $config,
                 'schemaManufacturerName',

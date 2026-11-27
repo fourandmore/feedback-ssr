@@ -175,11 +175,20 @@ class ProductSchemaBuilder
             $schema['mpn'] = $model;
         }
 
-        $brand = $this->firstText($data, [
-            'item.manufacturer.externalName',
-            'item.manufacturer.legalName',
-            'item.manufacturer.name'
-        ]);
+        // Shop-specific brand override is independent of the legal manufacturer.
+        // Empty preserves the existing automatic mapping for mixed-brand shops.
+        $brand = $this->cleanText($this->option(
+            $schemaOptions,
+            'schemaBrandName',
+            ''
+        ));
+        if ($brand === '') {
+            $brand = $this->firstText($data, [
+                'item.manufacturer.externalName',
+                'item.manufacturer.legalName',
+                'item.manufacturer.name'
+            ]);
+        }
         if ($brand !== '') {
             $schema['brand'] = [
                 '@type' => 'Brand',
